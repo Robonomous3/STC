@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>স্মার্ট প্লাস্টিক কিয়স্ক — Smart Plastic Kiosk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700;800&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-mint: #e8f8f0;
+      --emerald-main: #059669;
+      --emerald-bright: #10b981;
+      --cyan-accent: #0284c7;
+      --slate-dark: #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: 'Noto Serif Bengali', 'Tiro Bangla', 'Hind Siliguri', serif;
+      font-size: 17px;
+      background-color: var(--bg-mint);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 18%, rgba(56, 189, 248, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(5, 150, 105, 0.20) 0%, transparent 55%);
+      color: var(--slate-dark);
+    }
+
+    /* Custom Scrollbar for Itemized Log */
+    .kiosk-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .kiosk-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 999px;
+    }
+    .kiosk-scroll::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 999px;
+    }
+
+    /* ==================== ANIMATED GREEN ENVIRONMENT KEYFRAMES ==================== */
+    @keyframes sunPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.45; }
+      50% { transform: scale(1.08) rotate(12deg); opacity: 0.65; }
+    }
+    .sun-rays-anim {
+      transform-origin: 1260px 130px;
+      animation: sunPulse 9s ease-in-out infinite;
+    }
+
+    @keyframes cloudDrift {
+      0% { transform: translateX(-120px); }
+      100% { transform: translateX(1560px); }
+    }
+    .cloud-drift-slow {
+      animation: cloudDrift 58s linear infinite;
+    }
+    .cloud-drift-fast {
+      animation: cloudDrift 42s linear infinite;
+      animation-delay: -18s;
+    }
+
+    @keyframes treeSway {
+      0%, 100% { transform: rotate(-2.2deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+    .tree-sway-left {
+      transform-origin: 97px 727px;
+      animation: treeSway 5.5s ease-in-out infinite;
+    }
+    .tree-sway-right {
+      transform-origin: 1320px 711px;
+      animation: treeSway 6.2s ease-in-out infinite reverse;
+    }
+
+    @keyframes riverWave {
+      0%, 100% { transform: translateX(0px) scaleY(1); }
+      50% { transform: translateX(-28px) scaleY(1.04); }
+    }
+    .river-flow-anim {
+      animation: riverWave 7s ease-in-out infinite;
+    }
+
+    @keyframes leafFloatUp {
+      0% {
+        transform: translateY(105vh) translateX(0px) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.65;
+      }
+      50% {
+        transform: translateY(50vh) translateX(35px) rotate(180deg) scale(1);
+      }
+      85% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(-10vh) translateX(-25px) rotate(360deg) scale(0.85);
+        opacity: 0;
+      }
+    }
+    .floating-eco-leaf {
+      position: absolute;
+      bottom: -40px;
+      pointer-events: none;
+      animation: leafFloatUp linear infinite;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-20px) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(420px) rotate(540deg) scale(0.7);
+        opacity: 0;
+      }
+    }
+    .confetti-piece {
+      position: absolute;
+      top: 0;
+      pointer-events: none;
+      animation: confettiFall 2.6s cubic-bezier(0.25, 0.8, 0.35, 1) forwards;
+    }
+
+    /* ==================== MULTI-LAYERED MECHANICAL IRIS GATE ==================== */
+    .iris-gear-ring {
+      transform-origin: 200px 200px;
+      transform: rotate(0deg);
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gate-open .iris-gear-ring {
+      transform: rotate(48deg);
+    }
+
+    .iris-blade-pivot {
+      transform: rotate(44deg);
+      transition: transform 0.92s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gate-open .iris-blade-pivot {
+      transform: rotate(-27deg);
+    }
+
+    .iris-tunnel-glow {
+    /* ==================== MULTI-LAYERED MACHINED STAINLESS STEEL IRIS GATE ==================== */
+    .iris-blade-pivot {
+      transform: rotate(43deg);
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gate-open .iris-blade-pivot {
+      transform: rotate(-28deg);
+    }
+
+    .iris-chamber-interior {
+      opacity: 0.22;
+      transform-origin: 200px 200px;
+      transform: scale(0.84);
+      transition: opacity 0.8s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gate-open .iris-chamber-interior {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .iris-outer-glow {
+      box-shadow:
+        0 20px 44px rgba(15, 23, 42, 0.22),
+        0 4px 14px rgba(15, 23, 42, 0.14),
+        inset 0 2px 5px rgba(255, 255, 255, 0.85);
+      transition: box-shadow 0.6s ease;
+    }
+
+    .gate-open .iris-outer-glow {
+      box-shadow:
+        0 24px 52px rgba(5, 150, 105, 0.28),
+        0 0 36px rgba(16, 185, 129, 0.35),
+        inset 0 2px 6px rgba(255, 255, 255, 0.92);
+    }
+
+    /* Animated PET Bottle Sliding into Open Aperture */
+    @keyframes bottleDropIntoChute {
+      0% {
+        opacity: 0;
+        transform: translateY(-75px) scale(1.14) rotate(-8deg);
+      }
+      25% {
+        opacity: 1;
+        transform: translateY(-10px) scale(1.02) rotate(0deg);
+      }
+      75% {
+        opacity: 1;
+        transform: translateY(12px) scale(0.68) rotate(4deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(26px) scale(0.2) rotate(12deg);
+      }
+    }
+
+    .bottle-intake-anim {
+      animation: bottleDropIntoChute 0.95s cubic-bezier(0.25, 0.9, 0.35, 1) forwards;
+    }
+
+    /* Tactile Button Press */
+    .touch-btn {
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .touch-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Balance & Counter Pulse */
+    @keyframes valuePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    .pop-animate {
+      animation: valuePop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between p-2.5 sm:p-4 relative">
+
+  <!-- ==================== ANIMATED GREEN ENVIRONMENT BACKGROUND ==================== -->
+  <div id="eco-bg-layer" class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+    <svg class="w-full h-full opacity-75" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="ecoHillBack" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#86efac" stop-opacity="0.52" />
+          <stop offset="100%" stop-color="#34d399" stop-opacity="0.30" />
+        </linearGradient>
+        <linearGradient id="ecoHillFront" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#4ade80" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#10b981" stop-opacity="0.28" />
+        </linearGradient>
+        <linearGradient id="ecoRiver" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.42" />
+          <stop offset="50%" stop-color="#0ea5e9" stop-opacity="0.32" />
+          <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0.38" />
+        </linearGradient>
+        <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fde047" stop-opacity="0.55" />
+          <stop offset="65%" stop-color="#fef08a" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#fef9c3" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Warm Sunlight Glow & Rotating Rays -->
+      <g class="sun-rays-anim">
+        <circle cx="1260" cy="130" r="145" fill="url(#sunGlow)" />
+        <g stroke="#facc15" stroke-width="2.5" stroke-linecap="round" opacity="0.35">
+          <line x1="1260" y1="20" x2="1260" y2="52" />
+          <line x1="1260" y1="208" x2="1260" y2="240" />
+          <line x1="1150" y1="130" x2="1182" y2="130" />
+          <line x1="1338" y1="130" x2="1370" y2="130" />
+          <line x1="1182" y1="52" x2="1205" y2="75" />
+          <line x1="1315" y1="185" x2="1338" y2="208" />
+          <line x1="1338" y1="52" x2="1315" y2="75" />
+          <line x1="1205" y1="185" x2="1182" y2="208" />
+        </g>
+      </g>
+      <circle cx="1260" cy="130" r="46" fill="#fde047" opacity="0.45" />
+
+      <!-- Drifting Soft White Clouds -->
+      <g class="cloud-drift-slow" fill="#ffffff" opacity="0.65">
+        <ellipse cx="140" cy="120" rx="68" ry="22" />
+        <ellipse cx="185" cy="112" rx="52" ry="26" />
+        <ellipse cx="228" cy="122" rx="45" ry="18" />
+      </g>
+      <g class="cloud-drift-fast" fill="#ffffff" opacity="0.55">
+        <ellipse cx="520" cy="175" rx="58" ry="18" />
+        <ellipse cx="562" cy="168" rx="44" ry="22" />
+      </g>
+
+      <!-- Rolling Green Hills -->
+      <path d="M0,705 Q320,600 680,695 T1440,655 L1440,900 L0,900 Z" fill="url(#ecoHillBack)" />
+      <path d="M0,760 Q420,690 860,770 T1440,730 L1440,900 L0,900 Z" fill="url(#ecoHillFront)" />
+
+      <!-- Gently Flowing Clean River Ribbon & Ripples -->
+      <g class="river-flow-anim">
+        <path d="M-40,812 Q380,765 760,822 T1480,792 L1480,868 Q1060,895 720,848 T-40,864 Z" fill="url(#ecoRiver)" />
+        <path d="M120,824 Q240,814 360,824" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+        <path d="M640,836 Q780,824 920,836" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+        <path d="M1080,818 Q1210,808 1340,818" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+      </g>
+
+      <!-- Gently Swaying Eco Trees on Left & Right Horizons -->
+      <g class="tree-sway-left" opacity="0.48">
+        <rect x="92" y="675" width="10" height="52" rx="4" fill="#065f46" />
+        <circle cx="97" cy="652" r="36" fill="#10b981" />
+        <circle cx="74" cy="670" r="25" fill="#34d399" />
+        <circle cx="120" cy="670" r="25" fill="#059669" />
+      </g>
+
+      <g class="tree-sway-right" opacity="0.48">
+        <rect x="1315" y="655" width="11" height="56" rx="4" fill="#065f46" />
+        <circle cx="1320" cy="630" r="40" fill="#10b981" />
+        <circle cx="1294" cy="648" r="27" fill="#34d399" />
+        <circle cx="1346" cy="648" r="27" fill="#059669" />
+      </g>
+    </svg>
+    <!-- Floating Leaves Container Populated via JS -->
+    <div id="floating-leaves-container" class="absolute inset-0 overflow-hidden"></div>
+  </div>
+
+  <!-- ==================== 1. ALWAYS-VISIBLE TOP HEADER BAR ==================== -->
+  <header class="w-full bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl shadow-sm px-4 py-2.5 flex items-center justify-between gap-2.5 shrink-0 z-20">
+    
+    <!-- Left: Slightly Bigger Visual Bangla Calendar Card + Working Analog Clock -->
+    <div class="flex items-center gap-3 sm:gap-4">
+      <!-- Visual Calendar Card -->
+      <div class="flex items-center bg-slate-50 border border-slate-300/90 rounded-2xl overflow-hidden shadow-xs">
+        <div class="bg-gradient-to-b from-emerald-600 to-teal-600 text-white px-3.5 py-2 text-center leading-tight">
+          <div id="cal-month-bn" class="text-sm font-bold tracking-wide">ডিসেম্বর</div>
+          <div id="cal-day-bn" class="text-2xl sm:text-[28px] font-extrabold leading-none mt-0.5">১৪</div>
+        </div>
+        <div class="px-3 py-1.5 text-left leading-snug hidden sm:block">
+          <div id="cal-weekday-bn" class="text-sm font-extrabold text-slate-800">সোমবার</div>
+          <div id="cal-year-bn" class="text-xs sm:text-sm font-bold text-slate-500">২০২৬ খ্রি.</div>
+        </div>
+      </div>
+
+      <!-- Working Analog Clock SVG + Bangla Digital Time -->
+      <div class="flex items-center gap-3 bg-slate-50 border border-slate-300/90 rounded-2xl px-3.5 py-2">
+        <svg class="w-14 h-14 sm:w-[60px] sm:h-[60px] shrink-0" viewBox="0 0 100 100" aria-label="অ্যানালগ ঘড়ি">
+          <circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#94a3b8" stroke-width="3" />
+          <circle cx="50" cy="50" r="41" fill="none" stroke="#e2e8f0" stroke-width="1" />
+          <g stroke="#1e293b" stroke-width="2.6" stroke-linecap="round">
+            <line x1="50" y1="9" x2="50" y2="16" />
+            <line x1="50" y1="84" x2="50" y2="91" />
+            <line x1="9" y1="50" x2="16" y2="50" />
+            <line x1="84" y1="50" x2="91" y2="50" />
+          </g>
+          <g stroke="#64748b" stroke-width="1.6" stroke-linecap="round">
+            <line x1="70" y1="15.4" x2="67" y2="20.6" />
+            <line x1="84.6" y1="30" x2="79.4" y2="33" />
+            <line x1="84.6" y1="70" x2="79.4" y2="67" />
+            <line x1="70" y1="84.6" x2="67" y2="79.4" />
+            <line x1="30" y1="84.6" x2="33" y2="79.4" />
+            <line x1="15.4" y1="70" x2="20.6" y2="67" />
+            <line x1="15.4" y1="30" x2="20.6" y2="33" />
+            <line x1="30" y1="15.4" x2="33" y2="20.6" />
+          </g>
+          <line id="analog-hour" x1="50" y1="50" x2="50" y2="25" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />
+          <line id="analog-minute" x1="50" y1="50" x2="50" y2="16" stroke="#059669" stroke-width="2.8" stroke-linecap="round" />
+          <line id="analog-second" x1="50" y1="56" x2="50" y2="13" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" />
+          <circle cx="50" cy="50" r="3.8" fill="#0f172a" />
+          <circle cx="50" cy="50" r="1.6" fill="#dc2626" />
+        </svg>
+        <div class="leading-tight flex items-center">
+          <div id="digital-time-bn" class="text-base sm:text-lg font-extrabold text-slate-900">ভোর ০৩:২৭:০০</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center: Kiosk Title & Active Step Pill -->
+    <div class="hidden lg:flex flex-col items-center text-center">
+      <div class="text-xl font-extrabold text-slate-900 tracking-tight">স্মার্ট প্লাস্টিক কিয়স্ক</div>
+      <span id="header-step-badge" class="mt-0.5 inline-flex items-center gap-1.5 px-3.5 py-0.5 rounded-full text-sm font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        ধাপ ১: স্বাগতম ও গেট প্রস্তুত
+      </span>
+    </div>
+
+    <!-- Right: Your Balance + User Profile + Login/Logout + Mute Toggle -->
+    <div class="flex items-center gap-2 sm:gap-2.5">
+      <!-- Sound Mute Toggle -->
+      <button id="btn-mute-toggle" onclick="toggleAudioMute()" title="শব্দ চালু/বন্ধ" class="touch-btn w-12 h-12 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center justify-center text-slate-700">
+        <svg id="icon-sound-on" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+        <svg id="icon-sound-off" class="w-5 h-5 hidden text-rose-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <line x1="23" y1="9" x2="17" y2="15" />
+          <line x1="17" y1="9" x2="23" y2="15" />
+        </svg>
+      </button>
+
+      <!-- Your Balance Pill Badge -->
+      <div id="header-balance-pill" class="bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-300 rounded-xl px-3.5 sm:px-4 py-1.5 text-right shadow-xs">
+        <div class="text-xs font-bold text-emerald-800 leading-none">আপনার ব্যালেন্স</div>
+        <div id="header-balance-value" class="text-lg sm:text-2xl font-extrabold text-emerald-700 leading-tight mt-0.5">৳ ৪৫.০০</div>
+      </div>
+
+      <!-- User Profile Pill -->
+      <div class="hidden md:flex flex-col items-end bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-1.5">
+        <span class="text-[11px] font-bold text-slate-400">ব্যবহারকারী</span>
+        <span id="user-profile-label" class="text-sm font-extrabold text-slate-800">অতিথি ব্যবহারকারী</span>
+      </div>
+
+      <!-- Login / Logout Toggle Button -->
+      <button id="btn-auth-toggle" onclick="handleAuthButton()" class="touch-btn min-h-[50px] px-4 sm:px-4.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-base flex items-center gap-2 shadow-xs">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+          <polyline points="10 17 15 12 10 7" />
+          <line x1="15" y1="12" x2="3" y2="12" />
+        </svg>
+        <span id="btn-auth-text">লগইন করুন</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== 2. MAIN INTERACTIVE WORKSPACE ==================== -->
+  <main class="flex-1 min-h-0 w-full max-w-7xl mx-auto my-2.5 flex items-center justify-center relative z-10">
+
+    <!-- =====================================================================
+         SCREEN 1: স্বাগতম  (WELCOME & OPEN GATE SCREEN)
+         ===================================================================== -->
+    <section id="screen-welcome" class="w-full h-full bg-white/92 backdrop-blur-md border border-emerald-200/90 rounded-3xl shadow-md p-5 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6 overflow-hidden">
+      
+      <!-- Left: Hero Welcome Copy, Eco Mission & Rate Card -->
+      <div class="flex-1 flex flex-col items-center lg:items-start text-center lg:text-left justify-center space-y-4 max-w-xl">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm sm:text-base font-bold">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          সবুজ পৃথিবী গড়ি • প্লাস্টিক রিসাইক্লিং করুন
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-[48px] font-extrabold text-slate-900 leading-tight">
+          স্মার্ট প্লাস্টিক কিয়স্কে <span class="text-emerald-600">স্বাগতম</span>
+        </h1>
+
+        <p class="text-base sm:text-lg font-medium text-slate-700 leading-relaxed">
+          আপনার একটি প্লাস্টিক বোতল নদী, মাটি ও সবুজ প্রকৃতিকে দূষণমুক্ত রাখে। খালি বোতল জমা দিন, পরিবেশ বাঁচান এবং সঠিক ওজন অনুযায়ী তাৎক্ষণিক টাকা বুঝে নিন।
+        </p>
+
+        <!-- Inspirational Eco-Impact Strip -->
+        <div class="w-full grid grid-cols-3 gap-2.5 bg-emerald-50/85 border border-emerald-200 rounded-2xl p-3 text-center">
+          <div class="bg-white/95 rounded-xl py-2 px-2 border border-emerald-100">
+            <div class="text-sm font-extrabold text-emerald-700">নদী ও মাটি রক্ষা</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">প্লাস্টিক বর্জ্য হ্রাস</div>
+          </div>
+          <div class="bg-white/95 rounded-xl py-2 px-2 border border-emerald-100">
+            <div class="text-sm font-extrabold text-teal-700">কার্বন নিঃসরণ কমায়</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">নির্মল বাতাস ও সবুজ</div>
+          </div>
+          <div class="bg-white/95 rounded-xl py-2 px-2 border border-emerald-100">
+            <div class="text-sm font-extrabold text-sky-700">পুনঃব্যবহারযোগ্য</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">১০০% রিসাইকেল</div>
+          </div>
+        </div>
+
+        <!-- Current Rate & Weight Formula Card -->
+        <div class="w-full bg-gradient-to-r from-emerald-50 via-teal-50 to-cyan-50 border-2 border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-bold text-emerald-800">বর্তমান ক্রয় দর (ওজন ভিত্তিক)</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-0.5">৩০.০০ টাকা / কেজি</div>
+          </div>
+          <div class="bg-white/95 border border-emerald-200 rounded-xl px-4 py-2.5 text-sm sm:text-base font-bold text-slate-700 text-center sm:text-right">
+            উদাহরণ: ১ লিটার বোতল (৩৩ গ্রাম)<br />
+            <span class="text-emerald-700 font-extrabold">৩৩ গ্রাম × ৩০ টাকা/কেজি = ০.৯৯ টাকা</span>
+          </div>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="w-full flex flex-col sm:flex-row items-center gap-3 pt-1">
+          <button onclick="startDepositSession()" class="touch-btn w-full sm:flex-1 min-h-[72px] px-7 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xl sm:text-2xl font-extrabold shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-3">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="16" />
+              <line x1="8" y1="12" x2="16" y2="12" />
+            </svg>
+            গেট খুলুন ও বোতল দিন
+          </button>
+
+          <button onclick="openLoginModal()" class="touch-btn w-full sm:w-auto min-h-[72px] px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-lg font-bold flex items-center justify-center gap-2">
+            <svg class="w-5 h-5 text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            অ্যাকাউন্ট লগইন
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Closed Machined Stainless-Steel Iris Gate (Zero Writing Overlay) -->
+      <div class="flex flex-col items-center justify-center shrink-0">
+        <div onclick="startDepositSession()" title="গেট খুলুন" class="iris-outer-glow relative w-[285px] h-[285px] sm:w-[345px] sm:h-[345px] rounded-3xl cursor-pointer flex items-center justify-center overflow-hidden border-2 border-slate-400">
+          <div id="welcome-iris-mount" class="w-full h-full"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 2:   সেশন (ACTIVE MULTI-BOTTLE SESSION)
+         ===================================================================== -->
+    <section id="screen-active" class="hidden w-full h-full bg-white/94 backdrop-blur-md border-2 border-emerald-400 rounded-3xl shadow-lg flex-col overflow-hidden">
+      
+      <!-- Top Emerald Session Header Bar -->
+      <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-4 sm:px-6 py-3 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="w-3 h-3 rounded-full bg-white animate-ping"></span>
+          <h2 class="text-lg sm:text-2xl font-extrabold">গেট খোলা হয়েছে — অনুগ্রহ করে আপনার বোতল প্রবেশ করান</h2>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="bg-emerald-900/45 border border-emerald-300/40 rounded-xl px-4 py-1.5 text-sm sm:text-base font-bold">
+            স্বয়ংক্রিয় বন্ধ: <span id="session-countdown-bn" class="text-amber-300 font-extrabold text-lg">৬০</span> সেকেন্ড
+          </div>
+
+          <button onclick="finishDepositSession()" class="touch-btn min-h-[50px] px-5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 font-extrabold text-base sm:text-lg shadow-sm">
+            জমা শেষ করুন
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Split Content: Left (Open Iris Gate & Bottle Controls) + Right (Live Counter & Itemized Log) -->
+      <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 sm:p-5 overflow-y-auto lg:overflow-hidden">
+        
+        <!-- LEFT PANEL (5 Cols): Open Machined Stainless-Steel Iris Gate + Bottle Simulation Controls -->
+        <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col items-center justify-between gap-3">
+          
+          <div class="text-center">
+            <div id="gate-motion-banner" class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 text-sm sm:text-base font-extrabold">
+              গেট খোলা আছে • এখন বোতল দিন
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-slate-600 mt-1">
+              অনুগ্রহ করে আপনার বোতল প্রবেশ করান
+            </p>
+          </div>
+
+          <!-- Large Open Stainless-Steel 12-Blade Iris Gate with Animated PET Bottle Drop (Zero Text Overlay) -->
+          <div id="active-iris-wrapper" class="gate-open iris-outer-glow relative w-[240px] h-[240px] sm:w-[270px] sm:h-[270px] rounded-3xl flex items-center justify-center shrink-0 overflow-hidden border-2 border-slate-400">
+            <div id="active-iris-mount" class="w-full h-full"></div>
+
+            <!-- Animated Translucent PET Bottle that slides into the open aperture on deposit -->
+            <div id="animated-bottle-container" class="hidden absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+              <svg class="w-28 h-28 drop-shadow-xl" viewBox="0 0 80 140">
+                <rect x="31" y="6" width="18" height="10" rx="2" fill="#0284c7" />
+                <path d="M33 16 L47 16 L51 34 L29 34 Z" fill="rgba(224, 242, 254, 0.9)" stroke="#38bdf8" stroke-width="2" />
+                <rect x="22" y="34" width="36" height="92" rx="10" fill="rgba(240, 249, 255, 0.88)" stroke="#0ea5e9" stroke-width="2.2" />
+                <line x1="23" y1="54" x2="57" y2="54" stroke="#7dd3fc" stroke-width="1.5" />
+                <line x1="23" y1="70" x2="57" y2="70" stroke="#7dd3fc" stroke-width="1.5" />
+                <line x1="23" y1="86" x2="57" y2="86" stroke="#7dd3fc" stroke-width="1.5" />
+                <line x1="23" y1="102" x2="57" y2="102" stroke="#7dd3fc" stroke-width="1.5" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Rejection Alert Toast (Hidden by default) -->
+          <div id="reject-alert-box" class="hidden w-full bg-rose-50 border-2 border-rose-300 rounded-xl px-3.5 py-2 text-center text-sm font-bold text-rose-700">
+            সতর্কতা: ধাতব ক্যান বা অতিরিক্ত ভারী বস্তু গ্রহণযোগ্য নয়! অনুগ্রহ করে বস্তুটি সরিয়ে নিন।
+          </div>
+
+          <!-- Touchscreen Bottle Insert Simulation Buttons -->
+          <div class="w-full space-y-2">
+            <div class="text-xs font-bold text-slate-500 text-center">বোতল প্রবেশ  করুন </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button onclick="insertBottleItem('ফ্রেশ ৫০০ মি.লি.', 22)" class="touch-btn min-h-[62px] px-2.5 py-2 rounded-xl bg-white hover:bg-emerald-50 border border-slate-300 hover:border-emerald-400 text-center flex flex-col items-center justify-center shadow-2xs">
+                <span class="text-sm font-extrabold text-slate-900">ফ্রেশ ৫০০ মি.লি.</span>
+                <span class="text-xs font-bold text-emerald-700">(২২ গ্রাম • ০.৬৬ ৳)</span>
+              </button>
+
+              <button onclick="insertBottleItem('মাম ১ লিটার', 33)" class="touch-btn min-h-[62px] px-2.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-400 text-center flex flex-col items-center justify-center shadow-2xs">
+                <span class="text-sm font-extrabold text-slate-900">মাম ১ লিটার</span>
+                <span class="text-xs font-extrabold text-emerald-700">(৩৩ গ্রাম • ০.৯৯ ৳)</span>
+              </button>
+
+              <button onclick="insertBottleItem('কোকা-কোলা ২ লিটার', 52)" class="touch-btn min-h-[62px] px-2.5 py-2 rounded-xl bg-white hover:bg-emerald-50 border border-slate-300 hover:border-emerald-400 text-center flex flex-col items-center justify-center shadow-2xs">
+                <span class="text-sm font-extrabold text-slate-900">কোকা-কোলা ২ লিটার</span>
+                <span class="text-xs font-bold text-emerald-700">(৫২ গ্রাম • ১.৫৬ ৳)</span>
+              </button>
+            </div>
+
+            <button onclick="triggerInvalidItem()" class="touch-btn w-full min-h-[46px] px-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-sm font-bold flex items-center justify-center gap-1.5">
+              <span>⚠</span> ধাতব ক্যান / ভারী বস্তু — গ্রহণযোগ্য নয়
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL (7 Cols): Live Counter Card + Formula Banner + Itemized Deposit Log -->
+        <div class="lg:col-span-7 flex flex-col gap-3 min-h-0">
+          
+          <!-- Big Live Counter Card -->
+          <div class="bg-gradient-to-br from-emerald-50 via-white to-teal-50 border-2 border-emerald-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shrink-0">
+            <div class="text-center sm:text-left">
+              <div class="text-base font-bold text-emerald-800">সর্বমোট অর্জিত টাকা (এই সেশন)</div>
+              <div id="session-earned-taka" class="text-4xl sm:text-5xl font-extrabold text-emerald-600 mt-1 tracking-tight">০.০০ টাকা</div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-center min-w-[115px]">
+                <div class="text-sm font-bold text-slate-500">মোট বোতল</div>
+                <div id="session-bottle-count" class="text-2xl font-extrabold text-slate-900 mt-0.5">০ টি</div>
+              </div>
+              <div class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-center min-w-[130px]">
+                <div class="text-sm font-bold text-slate-500">মোট ওজন</div>
+                <div id="session-total-weight" class="text-2xl font-extrabold text-slate-900 mt-0.5">০ গ্রাম</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Latest Calculation Formula Banner -->
+          <div id="latest-formula-banner" class="bg-sky-50 border border-sky-200 rounded-xl px-4 py-2.5 flex items-center justify-between text-sm sm:text-base font-bold text-sky-900 shrink-0">
+            <span>সর্বশেষ ওজন হিসাব:</span>
+            <span id="latest-formula-text" class="text-emerald-700 font-extrabold">অপেক্ষমাণ (৩০.০০ টাকা / কেজি হারে হিসাব হবে)</span>
+          </div>
+
+          <!-- Scrollable Itemized Deposit Log ("জমার বিবরণ") -->
+          <div class="flex-1 min-h-[160px] bg-white border border-slate-200 rounded-2xl p-3.5 flex flex-col overflow-hidden">
+            <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-100 shrink-0">
+              <span class="text-base font-extrabold text-slate-800">জমার বিবরণ ( তালিকা)</span>
+              <span class="text-xs sm:text-sm font-bold text-slate-400">সময় • বিবরণ • ওজন • আয়</span>
+            </div>
+
+            <div id="session-log-list" class="kiosk-scroll flex-1 overflow-y-auto space-y-2 pr-1">
+              <div id="empty-log-placeholder" class="h-full flex flex-col items-center justify-center text-center text-slate-400 py-6">
+                <p class="text-base font-bold">এখনো কোনো বোতল জমা দেওয়া হয়নি</p>
+                <p class="text-sm mt-1">বাম পাশ থেকে বোতল প্রবেশ করান, প্রতিটি বোতলের হিসাব এখানে যুক্ত হবে</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Session Action Bar -->
+          <div class="flex items-center justify-between gap-3 shrink-0">
+            <div class="text-sm font-semibold text-slate-500">
+              সব বোতল দেওয়া শেষ হলে ডান পাশের বাটনে চাপ দিন
+            </div>
+            <button onclick="finishDepositSession()" class="touch-btn min-h-[60px] px-8 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xl font-extrabold shadow-md">
+              জমা শেষ করুন ✓
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 3: জমা সম্পন্ন ও রসিদ (COMPLETION RECEIPT — TITLED STRICTLY "রসিদ")
+         ===================================================================== -->
+    <section id="screen-receipt" class="hidden w-full h-full bg-white/94 backdrop-blur-md border border-slate-200 rounded-3xl shadow-lg flex-col overflow-hidden relative">
+      
+      <!-- Confetti Celebration Container -->
+      <div id="celebration-confetti-layer" class="absolute inset-0 pointer-events-none overflow-hidden z-20"></div>
+
+      <!-- Top Emerald Banner -->
+      <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-6 py-3.5 text-center shrink-0">
+        <h2 class="text-2xl sm:text-3xl font-extrabold">জমা সম্পন্ন হয়েছে — রসিদ</h2>
+      </div>
+
+      <div class="flex-1 min-h-0 p-4 sm:p-6 flex flex-col justify-between gap-4 overflow-y-auto">
+        
+        <!-- Top Celebration Checkmark & Eco Impact Summary -->
+        <div class="flex flex-col items-center text-center">
+          <div class="w-16 h-16 rounded-full bg-emerald-100 border-2 border-emerald-500 text-emerald-600 flex items-center justify-center shadow-sm">
+            <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-2">অভিনন্দন! জমা সম্পন্ন হয়েছে</h3>
+          <p id="receipt-formula-summary" class="text-base sm:text-lg font-bold text-slate-700 mt-0.5">
+            মোট ওজন ০ গ্রাম × ৩০ টাকা/কেজি = আপনি পেয়েছেন ০.০০ টাকা
+          </p>
+          <p id="receipt-eco-impact" class="text-sm sm:text-base font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-4 py-1 mt-1.5">
+            পরিবেশ সুরক্ষায় অবদান: ০ গ্রাম কার্বন নিঃসরণ হ্রাস পেয়েছে
+          </p>
+        </div>
+
+        <!-- 4-Box Financial & Weight Summary Grid -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 max-w-4xl w-full mx-auto">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-center">
+            <div class="text-sm font-bold text-slate-500">মোট বোতল</div>
+            <div id="receipt-bottles" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">০ টি</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-center">
+            <div class="text-sm font-bold text-slate-500">মোট ওজন</div>
+            <div id="receipt-weight" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">০ গ্রাম</div>
+          </div>
+          <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3.5 text-center">
+            <div class="text-sm font-bold text-emerald-800">মোট আয় (এই সেশন)</div>
+            <div id="receipt-earned" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">৳ ০.০০</div>
+          </div>
+          <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-3.5 text-center">
+            <div class="text-sm font-bold text-sky-800">নতুন সর্বমোট ব্যালেন্স</div>
+            <div id="receipt-new-balance" class="text-2xl sm:text-3xl font-extrabold text-sky-700 mt-1">৳ ৪৫.০০</div>
+          </div>
+        </div>
+
+        <!-- Final Itemized History List (Titled strictly "রসিদ ") -->
+        <div class="flex-1 min-h-[120px] max-w-4xl w-full mx-auto bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex flex-col overflow-hidden">
+          <div class="text-sm sm:text-base font-extrabold text-slate-700 pb-2 mb-2 border-b border-slate-200 flex justify-between">
+            <span>জমার বিস্তারিত রসিদ </span>
+            <span id="receipt-user-tag" class="text-emerald-700">ব্যবহারকারী: অতিথি ব্যবহারকারী</span>
+          </div>
+          <div id="receipt-log-list" class="kiosk-scroll flex-1 overflow-y-auto space-y-1.5 pr-1 text-sm sm:text-base"></div>
+        </div>
+
+        <!-- Two Large Bottom Action Buttons -->
+        <div class="max-w-4xl w-full mx-auto grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1 shrink-0">
+          <button onclick="logoutAndReset()" class="touch-btn min-h-[64px] px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 text-slate-800 text-xl font-extrabold flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            লগআউট করুন
+          </button>
+
+          <button onclick="depositMoreBottles()" class="touch-btn min-h-[64px] px-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xl font-extrabold shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="16" />
+              <line x1="8" y1="12" x2="16" y2="12" />
+            </svg>
+            আরও বোতল দিন
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 3. BANGLA TOUCH KEYPAD LOGIN MODAL ==================== -->
+  <div id="login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="text-2xl font-extrabold text-slate-900">ব্যবহারকারী লগইন</h3>
+          <p class="text-sm font-semibold text-slate-500"> আইডি বা মোবাইল নম্বর লিখুন</p>
+        </div>
+        <button onclick="closeLoginModal()" class="touch-btn w-12 h-12 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xl">✕</button>
+      </div>
+
+      <!-- Display Screen -->
+      <div id="keypad-display-bn" class="w-full py-3.5 px-4 rounded-2xl bg-slate-100 border-2 border-slate-300 text-center text-2xl sm:text-3xl font-extrabold tracking-widest text-emerald-700 mb-3">
+        আইডি বা নম্বর দিন
+      </div>
+
+      <!-- Bangla Numeric Keypad (০–৯) -->
+      <div class="grid grid-cols-3 gap-2.5 mb-4">
+        <button onclick="pressKeypadDigit('১')" class="touch-btn h-14 rounded-xl bg-white hover:bg-emerald-50 border border-slate-300 text-2xl font-extrabold text-slate-900">১</button>
+        <button onclick="pressKeypadDigit('২')" class="touch-btn h-14 rounded-xl bg-white hover:bg-emerald-50 border border-slate-300 text-2xl font-extrabold text-slate-900">২</button>
+        <button onclick="pressKeypadDigit('৩')" class="touch-btn h-14 rounded-xl bg-white hover:bg-emerald-50 border border-slate-300 text-2xl font-extrabold text-slate-900">৩</button>
+        <button onclick="pressKeypadDigit('৪')" class="touch-btn h-14 rounded-xl bg-white hover:bg-emerald-50 border border-slate-300 text-2xl font-extrabold text-slate-900">৪</button>
+        <button onclick="pressKeypadDigit('৫')" class="touch-btn h-14 rounded-xl bg-white hover:bg-emerald-50 border border-slate-300 text-2xl font-extrabold text-slate-900">৫</button>
+        <button onclick="pressKeypadDigit('৬')" class="touch-btn h-14 rounded-xl bg-white hover:bg-emerald-50 border border-slate-300 text-2xl font-extrabold text-slate-900">৬</button>
+        <button onclick="pressKeypadDigit('৭')" class="touch-btn h-14 rounded-xl bg-white hover:bg-emerald-50 border border-slate-300 text-2xl font-extrabold text-slate-900">৭</button>
+        <button onclick="pressKeypadDigit('৮')" class="touch-btn h-14 rounded-xl bg-white hover:bg-emerald-50 border border-slate-300 text-2xl font-extrabold text-slate-900">৮</button>
+        <button onclick="pressKeypadDigit('৯')" class="touch-btn h-14 rounded-xl bg-white hover:bg-emerald-50 border border-slate-300 text-2xl font-extrabold text-slate-900">৯</button>
+        <button onclick="fillDemoAccount()" class="touch-btn h-14 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sm font-extrabold text-sky-800">নমুনা আইডি</button>
+        <button onclick="pressKeypadDigit('০')" class="touch-btn h-14 rounded-xl bg-white hover:bg-emerald-50 border border-slate-300 text-2xl font-extrabold text-slate-900">০</button>
+        <button onclick="backspaceKeypad()" class="touch-btn h-14 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-base font-extrabold text-rose-700">মুছুন ⌫</button>
+      </div>
+
+      <!-- Modal Confirm / Guest Actions -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button onclick="continueAsGuest()" class="touch-btn min-h-[56px] px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-base font-extrabold">
+          অতিথি হিসেবে চালিয়ে যান
+        </button>
+        <button onclick="confirmUserLogin()" class="touch-btn min-h-[56px] px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-base font-extrabold shadow-md">
+          লগইন নিশ্চিত করুন ✓
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // ==================== STATE & CONSTANTS ====================
+    const RATE_PER_KG = 30.0; // ৩০.০০ টাকা / কেজি
+    let accountBalance = 45.00;
+    let isLoggedIn = false;
+    let currentUserDisplay = "অতিথি ব্যবহারকারী";
+    let keypadInput = "";
+    let sessionItems = [];
+    let sessionSecondsLeft = 60;
+    let sessionTimerId = null;
+    let isMuted = false;
+    let audioCtx = null;
+
+    // ==================== BENGALI NUMERAL HELPERS ====================
+    const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+
+    function toBnDigits(val) {
+      return String(val).replace(/[0-9]/g, (d) => BN_DIGITS[Number(d)]);
+    }
+
+    function formatBnMoney(amount) {
+      return toBnDigits(Number(amount).toFixed(2));
+    }
+
+    function formatBnInt(num) {
+      return toBnDigits(Math.round(num));
+    }
+
+    // ==================== POPULATE FLOATING ECO LEAVES ====================
+    function initFloatingEcoLeaves() {
+      const container = document.getElementById("floating-leaves-container");
+      const leafConfigs = [
+        { left: "6%", size: 22, dur: "18s", delay: "0s", color: "#10b981" },
+        { left: "19%", size: 18, dur: "23s", delay: "4s", color: "#34d399" },
+        { left: "34%", size: 26, dur: "20s", delay: "9s", color: "#059669" },
+        { left: "52%", size: 20, dur: "25s", delay: "2s", color: "#10b981" },
+        { left: "68%", size: 24, dur: "19s", delay: "7s", color: "#34d399" },
+        { left: "82%", size: 19, dur: "22s", delay: "12s", color: "#059669" },
+        { left: "93%", size: 22, dur: "24s", delay: "5s", color: "#10b981" }
+      ];
+
+      container.innerHTML = leafConfigs
+        .map(
+          (cfg) => `
+          <div class="floating-eco-leaf" style="left: ${cfg.left}; animation-duration: ${cfg.dur}; animation-delay: ${cfg.delay};">
+            <svg width="${cfg.size}" height="${cfg.size}" viewBox="0 0 32 32" fill="none">
+              <path d="M4,26 C6,12 16,5 28,4 C27,16 20,26 6,28 Z" fill="${cfg.color}" opacity="0.48" />
+              <path d="M5,27 C12,20 19,13 27,5" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" opacity="0.65" />
+            </svg>
+          </div>
+        `
+        )
+        .join("");
+    }
+    initFloatingEcoLeaves();
+
+    // ==================== RENDER MACHINED STAINLESS-STEEL 12-BLADE IRIS SVG ====================
+    function renderHexSocketBolt(cx, cy, rOuter = 7.4) {
+      const x = cx.toFixed(2);
+      const y = cy.toFixed(2);
+      const rWasher = (rOuter + 1.8).toFixed(2);
+      const rInner = (rOuter * 0.56).toFixed(2);
+      const hexPts = [];
+      for (let k = 0; k < 6; k++) {
+        const a = (k * 60 * Math.PI) / 180;
+        hexPts.push(`${(cx + rOuter * 0.42 * Math.cos(a)).toFixed(2)},${(cy + rOuter * 0.42 * Math.sin(a)).toFixed(2)}`);
+      }
+      return `
+        <circle cx="${x}" cy="${y}" r="${rWasher}" fill="#334155" opacity="0.45" />
+        <circle cx="${x}" cy="${y}" r="${rOuter.toFixed(2)}" fill="#cbd5e1" stroke="#334155" stroke-width="1.2" />
+        <circle cx="${x}" cy="${y}" r="${rInner}" fill="#64748b" stroke="#0f172a" stroke-width="0.9" />
+        <polygon points="${hexPts.join(" ")}" fill="#0f172a" />
+        <path d="M ${(cx - rOuter * 0.65).toFixed(2)} ${(cy - rOuter * 0.55).toFixed(2)} A ${rOuter} ${rOuter} 0 0 1 ${(cx + rOuter * 0.65).toFixed(2)} ${(cy - rOuter * 0.55).toFixed(2)}"
+              fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+      `;
+    }
+
+    function createIrisSvgMarkup(uniquePrefix) {
+      // 12 Countersunk Hex-Socket Bolts around the Machined Stainless Flange Ring
+      let flangeBoltsMarkup = "";
+      for (let i = 0; i < 12; i++) {
+        const rad = (i * 30 * Math.PI) / 180;
+        const bx = 200 + 174 * Math.cos(rad);
+        const by = 200 + 174 * Math.sin(rad);
+        flangeBoltsMarkup += renderHexSocketBolt(bx, by, 7.2);
+      }
+
+      // 4 Mounting Panel Corner Hex Bolts on the Brushed Stainless Steel Plate
+      const cornerBoltsMarkup =
+        renderHexSocketBolt(30, 30, 6.4) +
+        renderHexSocketBolt(370, 30, 6.4) +
+        renderHexSocketBolt(30, 370, 6.4) +
+        renderHexSocketBolt(370, 370, 6.4);
+
+      // 12 Overlapping Curved Brushed Stainless-Steel Blades with Brass Pivot Pins
+      let bladesMarkup = "";
+      for (let i = 0; i < 12; i++) {
+        const angle = i * 30;
+        const gradId = i % 2 === 0 ? `${uniquePrefix}-bladeSteelA` : `${uniquePrefix}-bladeSteelB`;
+        bladesMarkup += `
+          <g transform="rotate(${angle} 200 200)">
+            <g transform="translate(200, 56)">
+              <g class="iris-blade-pivot">
+                <!-- Deep Cast Shadow Under Overlapping Blade -->
+                <path d="M -16,-12 C 36,-19 92,7 119,60 C 75,66 30,90 4,149 C -18,100 -25,39 -16,-12 Z"
+                      fill="rgba(2, 6, 23, 0.52)" transform="translate(2.4, 3.4)" />
+                <!-- Brushed Stainless Steel Blade Body -->
+                <path d="M -16,-12 C 36,-19 92,7 119,60 C 75,66 30,90 4,149 C -18,100 -25,39 -16,-12 Z"
+                      fill="url(#${gradId})" stroke="#1e293b" stroke-width="1.4" />
+                <!-- Machined Leading Edge Specular Highlight -->
+                <path d="M 4,148 C 30,90 75,66 118,60"
+                      fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="1.7" stroke-linecap="round" />
+                <!-- Subtle Brushed Grain Contour Line -->
+                <path d="M -5,6 C 35,2 74,21 96,54"
+                      fill="none" stroke="rgba(15, 23, 42, 0.28)" stroke-width="1.1" />
+                <!-- Brass Pivot Pin near Outer Rim -->
+                <circle cx="0" cy="0" r="4.4" fill="url(#${uniquePrefix}-brassPin)" stroke="#451a03" stroke-width="1.1" />
+                <circle cx="-1.1" cy="-1.1" r="1.4" fill="#fef3c7" opacity="0.85" />
+              </g>
+            </g>
+          </g>
+        `;
+      }
+
+      return `
+        <svg class="w-full h-full block" viewBox="0 0 400 400">
+          <defs>
+            <!-- Brushed Stainless Steel Backplate -->
+            <linearGradient id="${uniquePrefix}-steelPlate" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#cbd5e1" />
+              <stop offset="28%" stop-color="#e2e8f0" />
+              <stop offset="55%" stop-color="#94a3b8" />
+              <stop offset="82%" stop-color="#cbd5e1" />
+              <stop offset="100%" stop-color="#64748b" />
+            </linearGradient>
+
+            <!-- Machined Outer Stainless Flange Ring -->
+            <linearGradient id="${uniquePrefix}-flangeRing" x1="15%" y1="0%" x2="85%" y2="100%">
+              <stop offset="0%" stop-color="#f8fafc" />
+              <stop offset="22%" stop-color="#cbd5e1" />
+              <stop offset="50%" stop-color="#64748b" />
+              <stop offset="78%" stop-color="#e2e8f0" />
+              <stop offset="100%" stop-color="#475569" />
+            </linearGradient>
+
+            <!-- Inner Stepped Bezel Ring -->
+            <linearGradient id="${uniquePrefix}-innerStep" x1="85%" y1="0%" x2="15%" y2="100%">
+              <stop offset="0%" stop-color="#334155" />
+              <stop offset="48%" stop-color="#94a3b8" />
+              <stop offset="100%" stop-color="#0f172a" />
+            </linearGradient>
+
+            <!-- Alternating Brushed Stainless Steel Blade Gradients -->
+            <linearGradient id="${uniquePrefix}-bladeSteelA" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f8fafc" />
+              <stop offset="38%" stop-color="#cbd5e1" />
+              <stop offset="78%" stop-color="#64748b" />
+              <stop offset="100%" stop-color="#334155" />
+            </linearGradient>
+            <linearGradient id="${uniquePrefix}-bladeSteelB" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#e2e8f0" />
+              <stop offset="42%" stop-color="#94a3b8" />
+              <stop offset="82%" stop-color="#475569" />
+              <stop offset="100%" stop-color="#1e293b" />
+            </linearGradient>
+
+            <!-- Brass Pivot Pin Gradient -->
+            <radialGradient id="${uniquePrefix}-brassPin" cx="35%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#fde68a" />
+              <stop offset="55%" stop-color="#d97706" />
+              <stop offset="100%" stop-color="#78350f" />
+            </radialGradient>
+
+            <!-- Faceted Stainless Steel Inner Chamber Funnel Gradients -->
+            <linearGradient id="${uniquePrefix}-funnelTop" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#334155" />
+              <stop offset="50%" stop-color="#94a3b8" />
+              <stop offset="100%" stop-color="#1e293b" />
+            </linearGradient>
+            <linearGradient id="${uniquePrefix}-funnelSide" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#64748b" />
+              <stop offset="55%" stop-color="#cbd5e1" />
+              <stop offset="100%" stop-color="#334155" />
+            </linearGradient>
+            <linearGradient id="${uniquePrefix}-funnelFloor" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#475569" />
+              <stop offset="55%" stop-color="#94a3b8" />
+              <stop offset="100%" stop-color="#0f172a" />
+            </linearGradient>
+
+            <clipPath id="${uniquePrefix}-clip">
+              <circle cx="200" cy="200" r="146" />
+            </clipPath>
+          </defs>
+
+          <!-- Brushed Stainless Steel Housing Plate -->
+          <rect x="0" y="0" width="400" height="400" fill="url(#${uniquePrefix}-steelPlate)" />
+          <!-- Subtle Horizontal Brushed Metal Hairlines -->
+          <g stroke="#ffffff" stroke-width="0.7" opacity="0.22">
+            <line x1="0" y1="45" x2="400" y2="45" />
+            <line x1="0" y1="115" x2="400" y2="115" />
+            <line x1="0" y1="190" x2="400" y2="190" />
+            <line x1="0" y1="275" x2="400" y2="275" />
+            <line x1="0" y1="345" x2="400" y2="345" />
+          </g>
+          <g>${cornerBoltsMarkup}</g>
+
+          <!-- Outer Machined Flange Shadow & Ring -->
+          <circle cx="202" cy="204" r="190" fill="rgba(15, 23, 42, 0.35)" />
+          <circle cx="200" cy="200" r="190" fill="url(#${uniquePrefix}-flangeRing)" stroke="#334155" stroke-width="2" />
+          <circle cx="200" cy="200" r="187" fill="none" stroke="#ffffff" stroke-width="1.4" opacity="0.85" />
+          <circle cx="200" cy="200" r="160" fill="none" stroke="#334155" stroke-width="1.8" />
+          <circle cx="200" cy="200" r="158.5" fill="none" stroke="#f8fafc" stroke-width="1.1" opacity="0.75" />
+
+          <!-- 12 Countersunk Hex-Socket Bolts on Flange -->
+          <g>${flangeBoltsMarkup}</g>
+
+          <!-- Inner Stepped Bezel Collar -->
+          <circle cx="200" cy="200" r="156" fill="url(#${uniquePrefix}-innerStep)" />
+          <circle cx="200" cy="200" r="146" fill="#090d16" />
+
+          <!-- Faceted Stainless-Steel Inner Chute Chamber (Visible When Open) -->
+          <g clip-path="url(#${uniquePrefix}-clip)">
+            <g class="iris-chamber-interior">
+              <!-- Faceted Metallic Funnel Walls -->
+              <polygon points="54,54 346,54 252,148 148,148" fill="url(#${uniquePrefix}-funnelTop)" stroke="#1e293b" stroke-width="1.2" />
+              <polygon points="54,54 148,148 148,252 54,346" fill="url(#${uniquePrefix}-funnelSide)" stroke="#1e293b" stroke-width="1.2" />
+              <polygon points="346,54 346,346 252,252 252,148" fill="url(#${uniquePrefix}-funnelSide)" stroke="#1e293b" stroke-width="1.2" />
+              <polygon points="54,346 148,252 252,252 346,346" fill="url(#${uniquePrefix}-funnelFloor)" stroke="#1e293b" stroke-width="1.2" />
+              <!-- Deep Chute Throat -->
+              <rect x="148" y="148" width="104" height="104" rx="10" fill="#090d16" stroke="#475569" stroke-width="1.5" />
+              <!-- Soft Top Inspection LED Ring Reflection -->
+              <ellipse cx="200" cy="116" rx="44" ry="13" fill="none" stroke="#f8fafc" stroke-width="5" opacity="0.88" />
+              <ellipse cx="200" cy="116" rx="44" ry="13" fill="none" stroke="#bae6fd" stroke-width="9" opacity="0.28" />
+            </g>
+
+            <!-- 12 Overlapping Curved Brushed Stainless-Steel Iris Blades -->
+            ${bladesMarkup}
+          </g>
+
+          <!-- Inner Precision Machined Rim -->
+          <circle cx="200" cy="200" r="146" fill="none" stroke="#e2e8f0" stroke-width="2.4" />
+          <circle cx="200" cy="200" r="144" fill="none" stroke="#0f172a" stroke-width="1.5" />
+        </svg>
+      `;
+    }
+
+    document.getElementById("welcome-iris-mount").innerHTML = createIrisSvgMarkup("w-iris");
+    document.getElementById("active-iris-mount").innerHTML = createIrisSvgMarkup("a-iris");
+
+    // ==================== LIVE BANGLA CALENDAR & ANALOG CLOCK ====================
+    const BN_MONTHS = [
+      "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
+      "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
+    ];
+    const BN_WEEKDAYS = [
+      "রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"
+    ];
+
+    function getBanglaTimePeriod(hour24) {
+      if (hour24 >= 4 && hour24 < 6) return "ভোর";
+      if (hour24 >= 6 && hour24 < 12) return "সকাল";
+      if (hour24 >= 12 && hour24 < 15) return "দুপুর";
+      if (hour24 >= 15 && hour24 < 18) return "বিকাল";
+      if (hour24 >= 18 && hour24 < 20) return "সন্ধ্যা";
+      return "রাত";
+    }
+
+    function getFormattedBanglaTime(dateObj) {
+      const h24 = dateObj.getHours();
+      const period = getBanglaTimePeriod(h24);
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      const hh = toBnDigits(String(h12).padStart(2, "0"));
+      const mm = toBnDigits(String(dateObj.getMinutes()).padStart(2, "0"));
+      const ss = toBnDigits(String(dateObj.getSeconds()).padStart(2, "0"));
+      return `${period} ${hh}:${mm}:${ss}`;
+    }
+
+    function updateClockAndCalendar() {
+      const now = new Date();
+      document.getElementById("cal-month-bn").textContent = BN_MONTHS[now.getMonth()];
+      document.getElementById("cal-day-bn").textContent = toBnDigits(String(now.getDate()).padStart(2, "0"));
+      document.getElementById("cal-weekday-bn").textContent = BN_WEEKDAYS[now.getDay()];
+      document.getElementById("cal-year-bn").textContent = `${toBnDigits(now.getFullYear())} খ্রি.`;
+
+      const sec = now.getSeconds() + now.getMilliseconds() / 1000;
+      const min = now.getMinutes() + sec / 60;
+      const hr = (now.getHours() % 12) + min / 60;
+
+      document.getElementById("analog-second").setAttribute("transform", `rotate(${sec * 6} 50 50)`);
+      document.getElementById("analog-minute").setAttribute("transform", `rotate(${min * 6} 50 50)`);
+      document.getElementById("analog-hour").setAttribute("transform", `rotate(${hr * 30} 50 50)`);
+
+      document.getElementById("digital-time-bn").textContent = getFormattedBanglaTime(now);
+    }
+
+    updateClockAndCalendar();
+    setInterval(updateClockAndCalendar, 120);
+
+    // ==================== WEB AUDIO SERVO & FEEDBACK SOUNDS ====================
+    function toggleAudioMute() {
+      isMuted = !isMuted;
+      document.getElementById("icon-sound-on").classList.toggle("hidden", isMuted);
+      document.getElementById("icon-sound-off").classList.toggle("hidden", !isMuted);
+    }
+
+    function playServoSound(type) {
+      if (isMuted) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+
+        if (type === "gate-open" || type === "gate-close") {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.type = "triangle";
+          if (type === "gate-open") {
+            osc.frequency.setValueAtTime(210, now);
+            osc.frequency.exponentialRampToValueAtTime(520, now + 0.55);
+          } else {
+            osc.frequency.setValueAtTime(500, now);
+            osc.frequency.exponentialRampToValueAtTime(195, now + 0.55);
+          }
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+          osc.start(now);
+          osc.stop(now + 0.6);
+        } else if (type === "accept") {
+          [587.33, 880].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.type = "sine";
+            const t = now + idx * 0.09;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.12, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+            osc.start(t);
+            osc.stop(t + 0.3);
+          });
+        } else if (type === "reject") {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(175, now);
+          osc.frequency.linearRampToValueAtTime(130, now + 0.32);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === "complete") {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.type = "sine";
+            const t = now + idx * 0.09;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.13, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+            osc.start(t);
+            osc.stop(t + 0.42);
+          });
+        }
+      } catch (e) {}
+    }
+
+    // ==================== CELEBRATION CONFETTI BURST ====================
+    function triggerCelebrationConfetti() {
+      const layer = document.getElementById("celebration-confetti-layer");
+      layer.innerHTML = "";
+      const colors = ["#10b981", "#059669", "#0284c7", "#f59e0b", "#34d399"];
+      for (let i = 0; i < 32; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = `${Math.random() * 96 + 2}%`;
+        piece.style.animationDelay = `${Math.random() * 0.45}s`;
+        piece.style.width = `${8 + Math.random() * 7}px`;
+        piece.style.height = `${8 + Math.random() * 7}px`;
+        piece.style.borderRadius = i % 2 === 0 ? "50% 0 50% 0" : "3px";
+        piece.style.backgroundColor = colors[i % colors.length];
+        layer.appendChild(piece);
+      }
+      setTimeout(() => {
+        layer.innerHTML = "";
+      }, 3200);
+    }
+
+    // ==================== SCREEN NAVIGATION & WORKFLOW ====================
+    function showScreen(screenId) {
+      ["screen-welcome", "screen-active", "screen-receipt"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (id === screenId) {
+          el.classList.remove("hidden");
+          el.classList.add("flex");
+        } else {
+          el.classList.add("hidden");
+          el.classList.remove("flex");
+        }
+      });
+
+      const badge = document.getElementById("header-step-badge");
+      if (screenId === "screen-welcome") {
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> ধাপ ১: স্বাগতম`;
+      } else if (screenId === "screen-active") {
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span> ধাপ ২: সেশন`;
+      } else {
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-500"></span> ধাপ ৩: জমা সম্পন্ন ও রসিদ`;
+      }
+    }
+
+    function updateHeaderBalanceUI(pulse = false) {
+      const valEl = document.getElementById("header-balance-value");
+      const pillEl = document.getElementById("header-balance-pill");
+      valEl.textContent = `৳ ${formatBnMoney(accountBalance)}`;
+      if (pulse) {
+        pillEl.classList.remove("pop-animate");
+        void pillEl.offsetWidth;
+        pillEl.classList.add("pop-animate");
+      }
+    }
+
+    // ==================== SCREEN 1 -> SCREEN 2: OPEN IRIS GATE ====================
+    function startDepositSession() {
+      sessionItems = [];
+      sessionSecondsLeft = 60;
+      document.getElementById("reject-alert-box").classList.add("hidden");
+      renderActiveSessionStats();
+
+      showScreen("screen-active");
+
+      const wrapper = document.getElementById("active-iris-wrapper");
+      const banner = document.getElementById("gate-motion-banner");
+      wrapper.classList.remove("gate-open");
+      banner.textContent = "গেট খোলা হচ্ছে...";
+      playServoSound("gate-open");
+
+      setTimeout(() => {
+        wrapper.classList.add("gate-open");
+        banner.textContent = "গেট খোলা আছে • এখন বোতল দিন";
+      }, 60);
+
+      clearInterval(sessionTimerId);
+      document.getElementById("session-countdown-bn").textContent = toBnDigits(sessionSecondsLeft);
+      sessionTimerId = setInterval(() => {
+        sessionSecondsLeft--;
+        document.getElementById("session-countdown-bn").textContent = toBnDigits(Math.max(0, sessionSecondsLeft));
+        if (sessionSecondsLeft <= 0) {
+          finishDepositSession();
+        }
+      }, 1000);
+    }
+
+    // ==================== INSERT BOTTLE & LIVE ACCUMULATION ====================
+    function insertBottleItem(bottleNameBn, weightGrams) {
+      sessionSecondsLeft = 60;
+      document.getElementById("session-countdown-bn").textContent = toBnDigits(sessionSecondsLeft);
+      document.getElementById("reject-alert-box").classList.add("hidden");
+
+      const earnedTaka = Number(((weightGrams / 1000) * RATE_PER_KG).toFixed(2));
+      const timeStrBn = getFormattedBanglaTime(new Date());
+
+      sessionItems.unshift({
+        timeBn: timeStrBn,
+        name: bottleNameBn,
+        weightGrams,
+        earnedTaka
+      });
+
+      const bottleAnim = document.getElementById("animated-bottle-container");
+      bottleAnim.classList.remove("hidden", "bottle-intake-anim");
+      void bottleAnim.offsetWidth;
+      bottleAnim.classList.add("bottle-intake-anim");
+      setTimeout(() => {
+        bottleAnim.classList.add("hidden");
+      }, 950);
+
+      playServoSound("accept");
+
+      const wBn = formatBnInt(weightGrams);
+      const tBn = formatBnMoney(earnedTaka);
+      document.getElementById("latest-formula-text").textContent =
+        `${wBn} গ্রাম × ৩০ টাকা/কেজি = ${tBn} টাকা`;
+
+      renderActiveSessionStats(true);
+    }
+
+    function triggerInvalidItem() {
+      sessionSecondsLeft = 60;
+      document.getElementById("session-countdown-bn").textContent = toBnDigits(sessionSecondsLeft);
+      const alertBox = document.getElementById("reject-alert-box");
+      alertBox.classList.remove("hidden");
+      playServoSound("reject");
+    }
+
+    function renderActiveSessionStats(animateCounter = false) {
+      const totalBottles = sessionItems.length;
+      const totalWeight = sessionItems.reduce((sum, item) => sum + item.weightGrams, 0);
+      const totalEarned = Number(sessionItems.reduce((sum, item) => sum + item.earnedTaka, 0).toFixed(2));
+
+      const earnedEl = document.getElementById("session-earned-taka");
+      earnedEl.textContent = `${formatBnMoney(totalEarned)} টাকা`;
+      if (animateCounter) {
+        earnedEl.classList.remove("pop-animate");
+        void earnedEl.offsetWidth;
+        earnedEl.classList.add("pop-animate");
+      }
+
+      document.getElementById("session-bottle-count").textContent = `${formatBnInt(totalBottles)} টি`;
+      document.getElementById("session-total-weight").textContent = `${formatBnInt(totalWeight)} গ্রাম`;
+
+      const logContainer = document.getElementById("session-log-list");
+      if (sessionItems.length === 0) {
+        document.getElementById("latest-formula-text").textContent =
+          "অপেক্ষমাণ (৩০.০০ টাকা / কেজি হারে হিসাব হবে)";
+        logContainer.innerHTML = `
+          <div id="empty-log-placeholder" class="h-full flex flex-col items-center justify-center text-center text-slate-400 py-6">
+            <p class="text-sm font-bold">এখনো কোনো বোতল জমা দেওয়া হয়নি</p>
+            <p class="text-xs mt-1">বাম পাশ থেকে বোতল প্রবেশ করান, প্রতিটি বোতলের হিসাব এখানে যুক্ত হবে</p>
+          </div>
+        `;
+        return;
+      }
+
+      logContainer.innerHTML = sessionItems
+        .map(
+          (item, idx) => `
+          <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs flex items-center justify-center">
+                ${toBnDigits(sessionItems.length - idx)}
+              </span>
+              <div>
+                <div class="font-extrabold text-slate-800">${item.name}</div>
+                <div class="text-[11px] font-semibold text-slate-500">${item.timeBn}</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="font-extrabold text-emerald-700">+${formatBnMoney(item.earnedTaka)} টাকা</div>
+              <div class="text-[11px] font-bold text-slate-500">${formatBnInt(item.weightGrams)} গ্রাম</div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    // ==================== SCREEN 2 -> SCREEN 3: CLOSE GATE & RECEIPT ====================
+    function finishDepositSession() {
+      clearInterval(sessionTimerId);
+
+      const wrapper = document.getElementById("active-iris-wrapper");
+      const banner = document.getElementById("gate-motion-banner");
+      wrapper.classList.remove("gate-open");
+      banner.textContent = "গেট বন্ধ হচ্ছে...";
+      playServoSound("gate-close");
+
+      setTimeout(() => {
+        const totalBottles = sessionItems.length;
+        const totalWeight = sessionItems.reduce((sum, item) => sum + item.weightGrams, 0);
+        const totalEarned = Number(sessionItems.reduce((sum, item) => sum + item.earnedTaka, 0).toFixed(2));
+
+        accountBalance = Number((accountBalance + totalEarned).toFixed(2));
+        updateHeaderBalanceUI(totalEarned > 0);
+
+        const co2SavedGrams = Math.round(totalWeight * 1.5);
+        document.getElementById("receipt-formula-summary").textContent =
+          `মোট ওজন ${formatBnInt(totalWeight)} গ্রাম × ৩০ টাকা/কেজি = আপনি পেয়েছেন ${formatBnMoney(totalEarned)} টাকা`;
+        document.getElementById("receipt-eco-impact").textContent =
+          `পরিবেশ সুরক্ষায় অবদান: প্রায় ${formatBnInt(co2SavedGrams)} গ্রাম কার্বন নিঃসরণ হ্রাস পেয়েছে`;
+        document.getElementById("receipt-bottles").textContent = `${formatBnInt(totalBottles)} টি`;
+        document.getElementById("receipt-weight").textContent = `${formatBnInt(totalWeight)} গ্রাম`;
+        document.getElementById("receipt-earned").textContent = `৳ ${formatBnMoney(totalEarned)}`;
+        document.getElementById("receipt-new-balance").textContent = `৳ ${formatBnMoney(accountBalance)}`;
+        document.getElementById("receipt-user-tag").textContent = `ব্যবহারকারী: ${currentUserDisplay}`;
+
+        const receiptLogEl = document.getElementById("receipt-log-list");
+        if (sessionItems.length === 0) {
+          receiptLogEl.innerHTML = `<div class="text-center text-slate-400 py-4 font-bold">এই সেশনে কোনো বোতল জমা দেওয়া হয়নি।</div>`;
+        } else {
+          receiptLogEl.innerHTML = sessionItems
+            .map(
+              (item, idx) => `
+              <div class="flex items-center justify-between bg-white border border-slate-200 rounded-lg px-3 py-1.5">
+                <span class="font-bold text-slate-700">${toBnDigits(idx + 1)}. ${item.name} (${item.timeBn})</span>
+                <span class="font-extrabold text-emerald-700">${formatBnInt(item.weightGrams)} গ্রাম • +${formatBnMoney(item.earnedTaka)} টাকা</span>
+              </div>
+            `
+            )
+            .join("");
+        }
+
+        playServoSound("complete");
+        showScreen("screen-receipt");
+        if (totalBottles > 0) {
+          triggerCelebrationConfetti();
+        }
+      }, 650);
+    }
+
+    function depositMoreBottles() {
+      startDepositSession();
+    }
+
+    function logoutAndReset() {
+      clearInterval(sessionTimerId);
+      isLoggedIn = false;
+      currentUserDisplay = "অতিথি ব্যবহারকারী";
+      accountBalance = 45.00;
+      sessionItems = [];
+      document.getElementById("user-profile-label").textContent = currentUserDisplay;
+      document.getElementById("btn-auth-text").textContent = "লগইন করুন";
+      updateHeaderBalanceUI();
+      showScreen("screen-welcome");
+    }
+
+    // ==================== BANGLA TOUCH KEYPAD LOGIN MODAL ====================
+    function handleAuthButton() {
+      if (isLoggedIn) {
+        logoutAndReset();
+      } else {
+        openLoginModal();
+      }
+    }
+
+    function openLoginModal() {
+      keypadInput = "";
+      document.getElementById("keypad-display-bn").textContent = "আইডি বা নম্বর দিন";
+      const modal = document.getElementById("login-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeLoginModal() {
+      const modal = document.getElementById("login-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function pressKeypadDigit(bnDigit) {
+      if (keypadInput.length < 11) {
+        keypadInput += bnDigit;
+        document.getElementById("keypad-display-bn").textContent = keypadInput;
+      }
+    }
+
+    function backspaceKeypad() {
+      keypadInput = keypadInput.slice(0, -1);
+      document.getElementById("keypad-display-bn").textContent = keypadInput || "আইডি বা নম্বর দিন";
+    }
+
+    function fillDemoAccount() {
+      keypadInput = "০১৭১২৩৪৫৬৭৮";
+      document.getElementById("keypad-display-bn").textContent = keypadInput;
+    }
+
+    function confirmUserLogin() {
+      const entered = keypadInput.trim() || "০১৭১২৩৪৫৬৭৮";
+      isLoggedIn = true;
+      currentUserDisplay = `আইডি: ${entered}`;
+      accountBalance = 120.00;
+      document.getElementById("user-profile-label").textContent = currentUserDisplay;
+      document.getElementById("btn-auth-text").textContent = "লগআউট";
+      updateHeaderBalanceUI(true);
+      closeLoginModal();
+    }
+
+    function continueAsGuest() {
+      isLoggedIn = false;
+      currentUserDisplay = "অতিথি ব্যবহারকারী";
+      accountBalance = 45.00;
+      document.getElementById("user-profile-label").textContent = currentUserDisplay;
+      document.getElementById("btn-auth-text").textContent = "লগইন করুন";
+      updateHeaderBalanceUI();
+      closeLoginModal();
+    }
+  </script>
+</body>
+</html>
